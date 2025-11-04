@@ -84,7 +84,17 @@ def generate_playlist_suggestion(mood: Optional[str], genres: List[str], seed_ar
 
     prompt = "\n".join(prompt_parts)
     # Use central agent llm wrapper
-    return llm_generate(prompt, temperature=0.8, max_tokens=min(4000, 1500))
+    resp = llm_generate(prompt, temperature=0.8, max_tokens=min(4000, 1500))
+
+    # Defensive guard: if the LLM wrapper returns an error marker or empty output,
+    # raise an exception so upstream handlers can return a clear 502 to the client.
+    if not resp:
+        raise RuntimeError("LLM returned empty response")
+    if isinstance(resp, str) and (resp.startswith("[LLM_ERROR]") or resp.startswith("[ERROR]") or resp.startswith("[ERROR]")):
+        # propagate the error details
+        raise RuntimeError(f"LLM error: {resp}")
+
+    return resp
 
 
 # --- Spotify utilities ---
