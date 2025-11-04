@@ -109,10 +109,12 @@ def callback_alias(request: Request):
 
 @app.post("/create-playlist")
 async def create_playlist(payload: CreatePlaylistRequest):
+    print("playload: ", payload)
     if len(payload.uris) < MIN_SONGS:
         raise HTTPException(status_code=400, detail=f"playlist must have at least {MIN_SONGS} songs")
 
     try:
+        print("uris: ", payload.uris)
         playlist = create_spotify_playlist_for_user(payload.spotify_user_token, payload.name, payload.uris)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

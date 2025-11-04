@@ -15,7 +15,7 @@ from agent import llm_generate
 # configure tokens
 SPOTIPY_CLIENT_ID = os.getenv("SPOTIPY_CLIENT_ID")
 SPOTIPY_CLIENT_SECRET = os.getenv("SPOTIPY_CLIENT_SECRET")
-SPOTIPY_REDIRECT_URI = os.getenv("SPOTIPY_REDIRECT_URI", "http://localhost:8000/spotify/callback")
+SPOTIPY_REDIRECT_URI = os.getenv("SPOTIPY_REDIRECT_URI", "http://localhost:8000/callback")
 
 
 def configure_spotify_oauth():
@@ -232,6 +232,7 @@ def create_spotify_playlist_for_user(user_token: Union[str, dict], name: Optiona
 
     Returns the playlist metadata from Spotify.
     """
+    print("token:", user_token)
     access_token = _ensure_user_access_token(user_token)
     if not access_token:
         raise RuntimeError("No valid Spotify access token available")
