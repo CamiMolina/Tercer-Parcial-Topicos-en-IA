@@ -1,4 +1,4 @@
-# Generador de playlists con FastAPI y LLM (alpha)
+# Generador de playlists con FastAPI y LLM
 
 Este repositorio es un prototipo (alpha) que demuestra cómo combinar un modelo de lenguaje (LLM) con la API de Spotify para generar recomendaciones musicales y crear playlists en la cuenta de un usuario.
 
