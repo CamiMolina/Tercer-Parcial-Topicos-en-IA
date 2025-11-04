@@ -1,0 +1,21 @@
+[tool.poetry]
+name = "final-cami-topicos-ia"
+version = "0.1.0"
+description = "FastAPI + LLM music recommender + Spotify playlist generator (alpha)"
+authors = ["Cami <you@example.com>"]
+
+[tool.poetry.dependencies]
+python = "^3.9"
+fastapi = "^0.95.0"
+uvicorn = {extras = ["standard"], version = "^0.21.0"}
+python-dotenv = "^1.0.0"
+spotipy = "^2.22.0"
+openai = "^1.0.0"
+dspy = "*"
+
+[tool.poetry.dev-dependencies]
+pytest = "^7.0"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
